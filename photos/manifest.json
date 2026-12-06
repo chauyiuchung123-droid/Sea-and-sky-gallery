@@ -1,0 +1,98 @@
+{
+  "title": "Sea and Sky",
+  "subtitle": "",
+  "curatorNote": "慢慢行",
+  "theme": "warm",
+  "slots": {
+    "slot-01": {
+      "title": "鯉魚門",
+      "date": "2026.12",
+      "location": "",
+      "story": "SS哥屋企隔離",
+      "camera": "",
+      "frameStyle": "black",
+      "imageUrl": "photos/dji_export_20261206_photo_0001.JPG",
+      "visible": true
+    },
+    "slot-02": {
+      "title": "西貢大笨象",
+      "date": "2026.05",
+      "location": "",
+      "story": "西貢遊船河經過",
+      "camera": "OLYMPUS CORPORATION E-P7 · 20mm · f/5.6 · 1/125s · ISO 100",
+      "frameStyle": "walnut",
+      "imageUrl": "photos/5-2026.jpg",
+      "visible": true
+    },
+    "slot-03": {
+      "title": "京都車站",
+      "date": "2026.11",
+      "location": "",
+      "story": "原本想穿過車站去對面商場，但係唔識路所以行左外圍。",
+      "camera": "",
+      "frameStyle": "black",
+      "imageUrl": "photos/11-2026.jpg",
+      "visible": true
+    },
+    "slot-04": {
+      "title": "都幾曬",
+      "date": "2026.12",
+      "location": "",
+      "story": "",
+      "camera": "",
+      "frameStyle": "black",
+      "imageUrl": "photos/dji_export_20261206_photo_0002.JPG",
+      "visible": true
+    },
+    "slot-05": {
+      "title": "個天顏色似水彩",
+      "date": "2026.11",
+      "location": "馬灣",
+      "story": "",
+      "camera": "",
+      "frameStyle": "black",
+      "imageUrl": "photos/dji_export_20261129_photo_0001.JPG",
+      "visible": true
+    },
+    "slot-06": {
+      "title": "對面係西灣河",
+      "date": "2026.10",
+      "location": "",
+      "story": "",
+      "camera": "",
+      "frameStyle": "black",
+      "imageUrl": "photos/dji_export_20261206_photo_0003-1.jpg",
+      "visible": true
+    },
+    "slot-07": {
+      "title": "dji pocket 3全景",
+      "date": "2026.10",
+      "location": "深水埗",
+      "story": "",
+      "camera": "DJI PP-101 · 7mm · f/2 · 1/15s · ISO 60",
+      "frameStyle": "black",
+      "imageUrl": "photos/dji_mimo_20261012_181856_20261012181839_1791803228088_pano-1.jpg",
+      "visible": true
+    },
+    "slot-08": {
+      "title": "Thank you",
+      "date": "2026.12",
+      "location": "汲水門大橋",
+      "story": "",
+      "camera": "",
+      "frameStyle": "black",
+      "imageUrl": "photos/dji_export_20261206_photo_0004-1.jpg",
+      "visible": true
+    },
+    "slot-10": {
+      "title": "IMG 5873",
+      "date": "2026.05",
+      "location": "",
+      "story": "",
+      "camera": "",
+      "frameStyle": "black",
+      "imageUrl": "photos/IMG_5873.JPG",
+      "visible": true
+    }
+  }
+}
