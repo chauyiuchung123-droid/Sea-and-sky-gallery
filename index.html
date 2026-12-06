@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LUMIÈRE · 個人 3D 攝影藝廊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Montserrat:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Subtle initial loading curtain -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-inner">
+      <div class="loading-title">LUMIÈRE</div>
+      <div class="loading-sub">正在佈置您的 3D 攝影藝廊…</div>
+    </div>
+  </div>
+
+  <!-- 3D Gallery Canvas -->
+  <canvas id="gallery-canvas"></canvas>
+
+  <!-- Top Architectural HUD -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="brand-dot"></span>
+      <span id="hud-ex-title" class="brand-title">LUMIÈRE</span>
+      <span class="brand-tag">3D 攝影藝廊</span>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-auto-inspect" class="hud-btn active" title="走近畫作時自動放大作品與文字 (F)">
+        <span class="btn-icon">⌖</span>
+        <span class="btn-label">自動放大</span>
+      </button>
+
+      <button id="btn-camera-mode" class="hud-btn" title="切換視角 (V)">
+        <span class="btn-icon">◎</span>
+        <span class="btn-label">第三人稱</span>
+      </button>
+
+      <button id="btn-audio" class="hud-btn" title="開關氛圍音效與腳步聲 (B)">
+        <span class="btn-icon">♪</span>
+        <span class="btn-label">氛圍音效</span>
+      </button>
+
+      <button id="btn-minimap" class="hud-btn active" title="顯示/隱藏展廳地圖 (M)">
+        <span class="btn-icon">⊞</span>
+        <span class="btn-label">地圖</span>
+      </button>
+
+      <button id="btn-joystick" class="hud-btn" title="顯示/隱藏觸控虛擬搖桿">
+        <span class="btn-icon">🕹</span>
+        <span class="btn-label">搖桿</span>
+      </button>
+
+      <button id="btn-curator" class="hud-btn accent" title="開啟策展模式 (C)">
+        <span class="btn-icon">✦</span>
+        <span class="btn-label">策展模式</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Architectural Floorplan Minimap -->
+  <aside id="minimap-wrap" class="minimap-wrap" title="點擊地圖上的圓點即可移動至該展位">
+    <div class="minimap-header">展廳平面圖 · 點擊展位導航</div>
+    <canvas id="minimap-canvas" width="210" height="170"></canvas>
+  </aside>
+
+  <!-- Floating Proximity Artwork Prompt -->
+  <button id="proximity-prompt" class="proximity-prompt" type="button">
+    <span class="prompt-badge">查看作品</span>
+    <span id="proximity-title" class="prompt-title">作品名稱</span>
+    <kbd class="prompt-key">E</kbd>
+  </button>
+
+  <!-- Bottom Subtle Control Hint -->
+  <div id="controls-hint" class="controls-hint">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向鍵散步</span>
+    <span class="sep">·</span>
+    <span><kbd>Shift</kbd> 快步走</span>
+    <span class="sep">·</span>
+    <span>拖曳畫面轉動視角</span>
+    <span class="sep">·</span>
+    <span>點擊相片細看或直接拖放相片佈展</span>
+    <button id="btn-dismiss-hint" class="hint-close" title="隱藏提示">✕</button>
+  </div>
+
+  <!-- Mobile / Touch Virtual Joystick -->
+  <div id="virtual-joystick" class="virtual-joystick">
+    <div id="joystick-base" class="joystick-base">
+      <div id="joystick-knob" class="joystick-knob"></div>
+    </div>
+    <div class="joystick-caption">拖曳移動</div>
+  </div>
+
+  <!-- Global Drag & Drop Photo Overlay -->
+  <div id="global-drop-overlay" class="global-drop-overlay">
+    <div class="drop-card">
+      <div class="drop-icon">＋</div>
+      <div class="drop-title">放開滑鼠，將您的相片掛上畫廊牆面</div>
+      <div class="drop-sub">支援多張 JPG / PNG / WebP，並自動讀取相機 EXIF 資訊</div>
+    </div>
+  </div>
+
+  <!-- Artwork Lightbox Modal (Gallery Depth-of-Field View) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lb-close" class="lb-close" title="關閉 (Esc)">✕</button>
+    <div id="lb-auto-hint" class="lb-auto-hint">自動近賞中 · 向後走開或按 Esc 即可關閉</div>
+    <div class="lightbox-card">
+      <div id="lb-img-wrap" class="lb-img-wrap" title="點擊相片可放大／還原">
+        <button id="lb-prev" class="lb-nav prev" title="上一幅 (←)">‹</button>
+        <div id="lb-frame" class="lb-frame frame-black">
+          <img id="lb-img" alt="攝影作品" />
+        </div>
+        <button id="lb-next" class="lb-nav next" title="下一幅 (→)">›</button>
+        <div class="lb-zoom-hint">點擊相片放大細看</div>
+      </div>
+
+      <div class="lb-info">
+        <div id="lb-index" class="lb-index">NO. 01</div>
+        <h2 id="lb-title" class="lb-title">作品名稱</h2>
+        <div id="lb-meta" class="lb-meta">2025.11 · Tokyo</div>
+        <div class="lb-divider"></div>
+        <p id="lb-story" class="lb-story"></p>
+        <div id="lb-camera" class="lb-camera"></div>
+
+        <div class="lb-footer">
+          <button id="lb-edit-btn" class="secondary-btn" type="button">✦ 在策展模式編輯此作品</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Curator Mode Slide-Over Drawer -->
+  <aside id="curator-drawer" class="curator-drawer" aria-label="策展模式">
+    <div class="curator-header">
+      <div>
+        <h2>策展模式</h2>
+        <p>上傳作品、撰寫故事、調整展位與藝廊氛圍</p>
+      </div>
+      <button id="btn-close-curator" class="icon-close" title="關閉策展模式 (Esc)">✕</button>
+    </div>
+
+    <div class="curator-body">
+      <!-- Exhibition Global Settings -->
+      <section class="curator-section">
+        <div class="section-label">展覽主題與空間氛圍</div>
+        <div id="curator-theme-row" class="chip-row"></div>
+
+        <div class="field-group">
+          <label for="ex-title">展覽主標題（入口牆面）</label>
+          <input id="ex-title" type="text" placeholder="例如：LUMIÈRE" />
+        </div>
+        <div class="field-group">
+          <label for="ex-subtitle">副標題</label>
+          <input id="ex-subtitle" type="text" placeholder="光影個人攝影展" />
+        </div>
+        <div class="field-group">
+          <label for="ex-note">策展人前言</label>
+          <input id="ex-note" type="text" placeholder="漫步於空間之中，凝視每一格定格的瞬間。" />
+        </div>
+
+        <div class="batch-row">
+          <button id="btn-batch-upload" class="primary-btn full" type="button">
+            ＋ 批次上傳多張自己的相片
+          </button>
+          <input id="batch-file-input" type="file" accept="image/*" multiple hidden />
+        </div>
+        <div class="tip-box">
+          小提示：您也可以直接把相片放進專案的 <code>photos/</code> 資料夾，重整網頁即會自動載入！
+        </div>
+      </section>
+
+      <!-- All 12 Exhibition Slots -->
+      <section class="curator-section">
+        <div class="section-label">12 個展位總覽（點選編輯，或在 3D 畫面直接點擊牆面）</div>
+        <div id="curator-slot-grid" class="slot-grid"></div>
+      </section>
+
+      <!-- Selected Slot Editor -->
+      <section class="curator-section editor-panel">
+        <div class="editor-head">
+          <div id="slot-editor-heading" class="section-label">展位 #01</div>
+          <button id="btn-goto-slot" class="mini-btn" type="button">走到此展位</button>
+        </div>
+
+        <div id="slot-dropzone" class="slot-dropzone">
+          <img id="slot-preview-img" alt="預覽相片" />
+          <div id="slot-preview-empty" class="slot-preview-empty">
+            <span class="plus">＋</span>
+            <span>點擊或拖放相片上傳／替換</span>
+          </div>
+          <div class="dropzone-badge">點擊替換相片</div>
+          <input id="slot-file-input" type="file" accept="image/*" hidden />
+        </div>
+
+        <div class="field-group">
+          <label for="slot-title">作品名稱</label>
+          <input id="slot-title" type="text" placeholder="為這張相片命名" />
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="slot-date">拍攝日期</label>
+            <input id="slot-date" type="text" placeholder="2026.05" />
+          </div>
+          <div class="field-group">
+            <label for="slot-location">拍攝地點</label>
+            <input id="slot-location" type="text" placeholder="Taipei / Kyoto" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="slot-camera">相機與拍攝參數（上傳 JPG 自動讀取 EXIF）</label>
+          <input id="slot-camera" type="text" placeholder="Leica Q3 · 28mm · f/2.0 · 1/250s" />
+        </div>
+
+        <div class="field-group">
+          <label for="slot-story">拍攝故事／簡介</label>
+          <textarea id="slot-story" rows="3" placeholder="寫下按下快門那一刻的記憶與光線…"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label>畫框樣式</label>
+          <div id="curator-frame-row" class="chip-row"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="slot-swap-select">調整展位（與其他展位交換）</label>
+          <div class="swap-row">
+            <select id="slot-swap-select"></select>
+            <button id="btn-swap-slot" class="secondary-btn" type="button">交換</button>
+          </div>
+        </div>
+
+        <div class="danger-row">
+          <button id="btn-clear-slot" class="ghost-danger-btn" type="button">清空此展位</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="curator-footer">
+      <button id="btn-save-exhibition" class="primary-btn" type="button">儲存展覽</button>
+      <div class="footer-sub-actions">
+        <button id="btn-export-json" class="mini-btn" type="button">匯出 JSON</button>
+        <button id="btn-import-json" class="mini-btn" type="button">匯入 JSON</button>
+        <button id="btn-reset-demo" class="mini-btn" type="button">恢復示範展</button>
+        <input id="import-json-input" type="file" accept="application/json" hidden />
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
