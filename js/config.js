@@ -1,0 +1,192 @@
+export const GALLERY_BOUNDS = {
+  minX: -11.0,
+  maxX: 11.0,
+  minZ: -8.5,
+  maxZ: 9.2,
+  height: 4.8,
+  wallMargin: 0.65,
+};
+
+export const PARTITIONS = [
+  // Entrance welcome divider (front +Z shows exhibition title, back -Z holds slot 12)
+  { id: 'entrance', x: 0, z: 3.1, width: 5.2, depth: 0.36, height: 3.85 },
+  // West interior gallery partition
+  { id: 'west-part', x: -4.6, z: -1.7, width: 0.36, depth: 5.2, height: 3.85 },
+  // East interior gallery partition
+  { id: 'east-part', x: 4.6, z: -1.7, width: 0.36, depth: 5.2, height: 3.85 },
+];
+
+export const BENCHES = [
+  { x: 0, z: -1.7, width: 2.8, depth: 0.85, height: 0.46 },
+];
+
+export const PLANTERS = [
+  { x: -9.8, z: -7.3, radius: 0.48 },
+  { x: 9.8, z: -7.3, radius: 0.48 },
+  { x: -9.8, z: 7.9, radius: 0.48 },
+  { x: 9.8, z: 7.9, radius: 0.48 },
+];
+
+export const GALLERY_THEMES = {
+  white: {
+    id: 'white',
+    label: '現代白盒',
+    wallColor: 0xf4f1ea,
+    partitionColor: 0xf8f5ef,
+    ceilingColor: 0xeeebe4,
+    baseboardColor: 0x262523,
+    floorTint: 0xffffff,
+    bgColor: 0x1a1918,
+    fogColor: 0xeae6de,
+    fogDensity: 0.011,
+    ambientIntensity: 0.68,
+    hemiIntensity: 0.55,
+    keyIntensity: 0.72,
+    spotWashColor: '#fff5e4',
+    spotWashOpacity: 0.44,
+    skylightColor: 0xfffaf0,
+    plaqueBg: '#f9f7f2',
+    plaqueInk: '#1f1e1c',
+    titleWallBg: '#f8f5ef',
+    titleWallInk: '#1a1917',
+    titleWallAccent: '#9b7b4e',
+  },
+  warm: {
+    id: 'warm',
+    label: '暖木藝廊',
+    wallColor: 0xe6dcd0,
+    partitionColor: 0xede4d8,
+    ceilingColor: 0xd9cec0,
+    baseboardColor: 0x3b2c20,
+    floorTint: 0xe9d3b8,
+    bgColor: 0x1e1812,
+    fogColor: 0xdcd0c0,
+    fogDensity: 0.012,
+    ambientIntensity: 0.58,
+    hemiIntensity: 0.45,
+    keyIntensity: 0.75,
+    spotWashColor: '#ffe8c2',
+    spotWashOpacity: 0.52,
+    skylightColor: 0xffe9c7,
+    plaqueBg: '#f4ede2',
+    plaqueInk: '#2c2219',
+    titleWallBg: '#e7ddd0',
+    titleWallInk: '#2a1f16',
+    titleWallAccent: '#a56e38',
+  },
+  dark: {
+    id: 'dark',
+    label: '暗調暗房',
+    wallColor: 0x232428,
+    partitionColor: 0x2b2d32,
+    ceilingColor: 0x16171a,
+    baseboardColor: 0x101113,
+    floorTint: 0x8f8377,
+    bgColor: 0x0e0f12,
+    fogColor: 0x18191d,
+    fogDensity: 0.016,
+    ambientIntensity: 0.32,
+    hemiIntensity: 0.28,
+    keyIntensity: 0.42,
+    spotWashColor: '#ffe7be',
+    spotWashOpacity: 0.62,
+    skylightColor: 0x8e9bb0,
+    plaqueBg: '#1c1d21',
+    plaqueInk: '#ebe7df',
+    titleWallBg: '#1f2024',
+    titleWallInk: '#f4efe6',
+    titleWallAccent: '#d4af72',
+  },
+};
+
+export const FRAME_STYLES = {
+  black: { label: '霧面黑框', color: 0x1b1b1d, roughness: 0.42, metalness: 0.25, matColor: 0xf7f5f0 },
+  walnut: { label: '胡桃木框', color: 0x5c3c24, roughness: 0.58, metalness: 0.05, matColor: 0xf6f1e8 },
+  brass: { label: '拉絲黃銅', color: 0xb99658, roughness: 0.3, metalness: 0.78, matColor: 0xf8f6f0 },
+  white: { label: '純白極簡', color: 0xf0ede6, roughness: 0.5, metalness: 0.05, matColor: 0xfbfaf7 },
+};
+
+// 12 exhibition wall slots arranged in a natural architectural tour order
+export const SLOT_DEFINITIONS = [
+  { id: 'slot-01', index: 1, label: '西牆南側', x: -10.94, y: 1.78, z: 3.1, rotY: Math.PI / 2, maxW: 2.3, maxH: 1.7 },
+  { id: 'slot-02', index: 2, label: '西牆北側', x: -10.94, y: 1.78, z: -3.1, rotY: Math.PI / 2, maxW: 2.3, maxH: 1.7 },
+  { id: 'slot-03', index: 3, label: '西隔牆外側', x: -4.81, y: 1.78, z: -1.7, rotY: -Math.PI / 2, maxW: 2.2, maxH: 1.7 },
+  { id: 'slot-04', index: 4, label: '北牆西側', x: -6.2, y: 1.78, z: -8.44, rotY: 0, maxW: 2.4, maxH: 1.75 },
+  { id: 'slot-05', index: 5, label: '北牆主展位', x: 0, y: 1.85, z: -8.44, rotY: 0, maxW: 2.85, maxH: 1.95 },
+  { id: 'slot-06', index: 6, label: '北牆東側', x: 6.2, y: 1.78, z: -8.44, rotY: 0, maxW: 2.4, maxH: 1.75 },
+  { id: 'slot-07', index: 7, label: '東隔牆外側', x: 4.81, y: 1.78, z: -1.7, rotY: Math.PI / 2, maxW: 2.2, maxH: 1.7 },
+  { id: 'slot-08', index: 8, label: '東牆北側', x: 10.94, y: 1.78, z: -3.1, rotY: -Math.PI / 2, maxW: 2.3, maxH: 1.7 },
+  { id: 'slot-09', index: 9, label: '東牆南側', x: 10.94, y: 1.78, z: 3.1, rotY: -Math.PI / 2, maxW: 2.3, maxH: 1.7 },
+  { id: 'slot-10', index: 10, label: '中庭西展牆', x: -4.39, y: 1.8, z: -1.7, rotY: Math.PI / 2, maxW: 2.4, maxH: 1.78 },
+  { id: 'slot-11', index: 11, label: '中庭東展牆', x: 4.39, y: 1.8, z: -1.7, rotY: -Math.PI / 2, maxW: 2.4, maxH: 1.78 },
+  { id: 'slot-12', index: 12, label: '中庭南展牆', x: 0, y: 1.8, z: 2.89, rotY: Math.PI, maxW: 2.45, maxH: 1.78 },
+];
+
+export const DEFAULT_EXHIBITION = {
+  title: 'LUMIÈRE',
+  subtitle: '光影個人攝影展 · PERSONAL PHOTOGRAPHY EXHIBITION',
+  curatorNote: '漫步於空間之中，凝視每一格定格的瞬間。',
+  theme: 'white',
+  slots: {
+    'slot-01': {
+      title: '雨後東京小巷',
+      date: '2025.11',
+      location: 'Tokyo, Japan',
+      story: '剛停雨的傍晚，巷弄裡的暖黃燈籠倒映在濕潤的石板路上，喧囂的城市在這一刻變得格外溫柔。',
+      camera: 'Leica M11 · 35mm · f/1.4 · 1/125s · ISO 800',
+      frameStyle: 'black',
+      imageUrl: 'photos/demo-01-tokyo-rain.jpg',
+      visible: true,
+    },
+    'slot-02': {
+      title: '晨霧竹林深處',
+      date: '2025.04',
+      location: 'Arashiyama, Kyoto',
+      story: '清晨六點的嵐山還未醒來，薄霧順著筆直的竹影緩緩流動，只聽見露水輕落石階的回音。',
+      camera: 'Fujifilm GFX 100S · 80mm · f/2.0 · 1/250s · ISO 200',
+      frameStyle: 'walnut',
+      imageUrl: 'photos/demo-05-kyoto-mist.jpg',
+      visible: true,
+    },
+    'slot-04': {
+      title: '光與混凝土的對話',
+      date: '2025.08',
+      location: 'Naoshima, Japan',
+      story: '午後三點半，一道銳利的陽光斜切過清水模牆面，空間在光與影之間展開了最純粹的幾何詩篇。',
+      camera: 'Sony A7R V · 50mm · f/5.6 · 1/500s · ISO 100',
+      frameStyle: 'black',
+      imageUrl: 'photos/demo-03-light-geometry.jpg',
+      visible: true,
+    },
+    'slot-05': {
+      title: '阿爾卑斯晨曦之鏡',
+      date: '2025.09',
+      location: 'Dolomites, Italy',
+      story: '日出前二十分鐘，湖面靜止如鏡。第一縷金粉色的晨光點亮雪峰，彷彿世界剛剛誕生。',
+      camera: 'Hasselblad X2D · 38mm · f/8.0 · 1/60s · ISO 64',
+      frameStyle: 'brass',
+      imageUrl: 'photos/demo-02-alpine-dawn.jpg',
+      visible: true,
+    },
+    'slot-06': {
+      title: '藍調時刻的燈塔',
+      date: '2025.10',
+      location: 'Reykjanes, Iceland',
+      story: '海風呼嘯的黃昏，遠方白色的燈塔亮起微弱卻堅定的光。長時間曝光把洶湧的浪花柔化成雲霧。',
+      camera: 'Nikon Z8 · 24mm · f/11 · 4.0s · ISO 100',
+      frameStyle: 'black',
+      imageUrl: 'photos/demo-06-coastal-dusk.jpg',
+      visible: true,
+    },
+    'slot-10': {
+      title: '街角咖啡館的早晨',
+      date: '2025.06',
+      location: 'Le Marais, Paris',
+      story: '窗紗濾過晨光，在舊木桌與大理石檯面上織出細緻的陰影。一杯濃縮咖啡的時間，足以記住整座城市。',
+      camera: 'Leica Q3 · 28mm · f/2.0 · 1/320s · ISO 160',
+      frameStyle: 'walnut',
+      imageUrl: 'photos/demo-04-morning-cafe.jpg',
+      visible: true,
+    },
+  },
+};
